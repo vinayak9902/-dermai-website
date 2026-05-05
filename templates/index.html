@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermAI — Skin Disease Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/payment.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">Derm<span>AI</span></div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#detect" class="nav-link">Detect</a>
+      <a href="#diseases" class="nav-link">Diseases</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('detect').scrollIntoView({behavior:'smooth'})">
+      Try Now →
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Powered by DermNet Data</div>
+    <h1>AI-Powered <em>Skin Disease</em><br>Detection & Treatment</h1>
+    <p class="hero-sub">Upload a skin image and get instant AI-powered analysis identifying potential conditions across 10 major skin diseases, with clinically-informed treatment suggestions.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('detect').scrollIntoView({behavior:'smooth'})">
+        Analyze Your Skin
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('diseases').scrollIntoView({behavior:'smooth'})">
+        View Disease Library
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">10</span><span class="stat-l">Skin Conditions</span></div>
+      <div class="stat"><span class="stat-n">95%+</span><span class="stat-l">Model Accuracy</span></div>
+      <div class="stat"><span class="stat-n">3</span><span class="stat-l">ML Algorithms</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="skin-type-grid">
+      <div class="skin-card" style="--c:#F2C59B">Type I–II<span>Very Fair</span></div>
+      <div class="skin-card" style="--c:#E8A87C">Type III<span>Fair</span></div>
+      <div class="skin-card" style="--c:#C68642">Type IV<span>Medium</span></div>
+      <div class="skin-card" style="--c:#8D5524">Type V<span>Brown</span></div>
+      <div class="skin-card" style="--c:#4A2912">Type VI<span>Dark</span></div>
+      <div class="skin-card active-card">All Skin<span>Supported</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETECTION TOOL -->
+<section id="detect" class="detect-section">
+  <div class="section-label">AI Diagnosis Tool</div>
+  <h2 class="section-title">Upload & Analyze</h2>
+  <p class="section-sub">Drop a clear, well-lit photo of the affected skin area. Our ensemble ML model will analyze color, texture, and pattern features.</p>
+
+  <div class="detect-layout">
+    <!-- Upload Panel -->
+    <div class="upload-panel">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-inner" id="uploadInner">
+          <div class="upload-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="20" fill="#F2EDE5"/>
+              <path d="M20 12v12M14 18l6-6 6 6" stroke="#C4603A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 28h16" stroke="#C4603A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-title">Drop image here or click to browse</p>
+          <p class="upload-hint">Supports JPG, PNG, WEBP — Max 10MB</p>
+          <div class="format-tags">
+            <span>JPG</span><span>PNG</span><span>WEBP</span><span>GIF</span>
+          </div>
+        </div>
+        <img id="previewImg" class="preview-img hidden" alt="Preview"/>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" onchange="handleFile(event)" hidden>
+      <div class="upload-actions">
+        <button class="btn-primary btn-full" id="analyzeBtn" onclick="analyzeImage()" disabled>
+          Analyze Image
+        </button>
+        <button class="btn-ghost btn-full" onclick="resetTool()">Reset</button>
+      </div>
+      <div class="disclaimer">
+        ⚠️ For educational use only. Always consult a licensed dermatologist for medical diagnosis.
+      </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="results-panel" id="resultsPanel">
+      <div class="results-placeholder" id="resultsPlaceholder">
+        <div class="placeholder-icon">🔬</div>
+        <p>Upload a skin image to see<br>AI diagnosis results here</p>
+      </div>
+      <div id="loadingSpinner" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Analyzing skin features…</p>
+      </div>
+      <div id="resultsContent" class="hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DISEASE LIBRARY -->
+<section id="diseases" class="diseases-section">
+  <div class="section-label">DermNet Reference</div>
+  <h2 class="section-title">Skin Disease Library</h2>
+  <p class="section-sub">Explore conditions our model can detect, with clinical descriptions and treatments sourced from DermNet NZ.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterDiseases('all', this)">All</button>
+    <button class="filter-btn" onclick="filterDiseases('mild', this)">Mild</button>
+    <button class="filter-btn" onclick="filterDiseases('moderate', this)">Moderate</button>
+    <button class="filter-btn" onclick="filterDiseases('severe', this)">Severe</button>
+    <button class="filter-btn" onclick="filterDiseases('critical', this)">Critical</button>
+  </div>
+
+  <div class="diseases-grid" id="diseasesGrid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-label">About DermAI</div>
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h4>Image Upload</h4>
+            <p>Upload a clear photo of the affected skin area under good lighting.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h4>Feature Extraction</h4>
+            <p>Our model extracts 12 color, texture, and morphological features from the image.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h4>Ensemble Prediction</h4>
+            <p>Three ML models (Random Forest, Gradient Boosting, SVM) vote on the diagnosis.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h4>Treatment Suggestions</h4>
+            <p>Get clinically-informed treatment options sourced from DermNet NZ database.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="model-card">
+      <h3>Model Architecture</h3>
+      <div class="model-row"><span>Algorithm</span><span>Soft Voting Ensemble</span></div>
+      <div class="model-row"><span>Models</span><span>RF + GBM + SVM</span></div>
+      <div class="model-row"><span>Classes</span><span>10 Skin Diseases</span></div>
+      <div class="model-row"><span>Features</span><span>12 per image</span></div>
+      <div class="model-row"><span>Training Data</span><span>DermNet-inspired</span></div>
+      <div class="model-row"><span>Cross-Val Folds</span><span>5-fold</span></div>
+      <a href="https://dermnetnz.org" target="_blank" class="dermnet-link">View DermNet NZ →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo">Derm<span>AI</span></div>
+    <p>For educational and research purposes only. Not a substitute for professional medical advice.</p>
+    <p>© 2025 DermAI — Built with DermNet NZ data</p>
+  </div>
+</footer>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentOverlay" class="pay-overlay">
+  <div class="pay-modal">
+    <div class="pay-header">
+      <div class="pay-lock-icon">🔒</div>
+      <h2>Pay ₹20 to Analyze</h2>
+      <p>One-time payment per photo analysis</p>
+    </div>
+
+    <div class="pay-steps">
+      <div class="pay-step active" id="step1">
+        <div class="pay-step-num">1</div>
+        <div class="pay-step-label">Scan & Pay</div>
+      </div>
+      <div class="pay-step-line"></div>
+      <div class="pay-step" id="step2">
+        <div class="pay-step-num">2</div>
+        <div class="pay-step-label">Confirm</div>
+      </div>
+      <div class="pay-step-line"></div>
+      <div class="pay-step" id="step3">
+        <div class="pay-step-num">3</div>
+        <div class="pay-step-label">Unlocked!</div>
+      </div>
+    </div>
+
+    <!-- Step 1: QR + UPI -->
+    <div id="payStep1">
+      <div class="qr-box">
+        <img src="/static/images/upi_qr.png" alt="UPI QR Code" id="qrImg" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='flex'"/>
+        <div id="qrFallback" class="qr-fallback" style="display:none">
+          <div class="qr-svg-wrap">
+            <!-- Inline generated QR pattern -->
+            <svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" id="qrSvg"></svg>
+          </div>
+        </div>
+        <div class="qr-amount-badge">₹20</div>
+      </div>
+
+      <div class="upi-id-box">
+        <span class="upi-label">UPI ID</span>
+        <span class="upi-id" id="upiIdText">9902413471@ibl</span>
+        <button class="copy-btn" onclick="copyUPI()">Copy</button>
+      </div>
+
+      <div class="pay-app-btns">
+        <a href="upi://pay?pa=9902413471@ibl&pn=DermAI&am=20&cu=INR&tn=DermAI+Skin+Analysis" class="pay-app-btn gpay">
+          <span>GPay</span>
+        </a>
+        <a href="upi://pay?pa=9902413471@ibl&pn=DermAI&am=20&cu=INR&tn=DermAI+Skin+Analysis" class="pay-app-btn phonepe">
+          <span>PhonePe</span>
+        </a>
+        <a href="upi://pay?pa=9902413471@ibl&pn=DermAI&am=20&cu=INR&tn=DermAI+Skin+Analysis" class="pay-app-btn paytm">
+          <span>Paytm</span>
+        </a>
+      </div>
+
+      <button class="btn-primary btn-full pay-done-btn" onclick="showConfirmStep()">
+        I Have Paid ₹20 →
+      </button>
+      <button class="pay-cancel-btn" onclick="closePayment()">Cancel</button>
+    </div>
+
+    <!-- Step 2: Confirm -->
+    <div id="payStep2" class="hidden">
+      <div class="confirm-box">
+        <div class="confirm-icon">📱</div>
+        <p>Please confirm your payment was successful.</p>
+        <p class="confirm-sub">Enter the last 4 digits of your UPI transaction ID (optional) or just click Confirm.</p>
+        <input type="text" id="txnInput" placeholder="e.g. 4521 (optional)" maxlength="12" class="txn-input"/>
+      </div>
+      <button class="btn-primary btn-full" onclick="confirmPayment()">✓ Confirm Payment</button>
+      <button class="pay-cancel-btn" onclick="backToStep1()">← Go Back</button>
+    </div>
+
+    <!-- Step 3: Unlocked -->
+    <div id="payStep3" class="hidden">
+      <div class="unlock-box">
+        <div class="unlock-anim">🎉</div>
+        <h3>Payment Confirmed!</h3>
+        <p>You can now analyze <strong>1 photo</strong>.</p>
+        <p class="unlock-sub">Thank you for your payment of ₹20.</p>
+      </div>
+      <button class="btn-primary btn-full" onclick="unlockAndClose()">Start Analysis →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCK BADGE on detect section -->
+<div id="lockBadge" class="lock-badge">🔒 ₹20 per analysis</div>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/payment.js"></script>
+</body>
+</html>

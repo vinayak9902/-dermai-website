@@ -1,0 +1,39 @@
+{
+  "trained_at": "2026-05-05T05:56:00.059932",
+  "algorithm": "Soft Voting Ensemble (RF + GB + SVM)",
+  "n_classes": 10,
+  "n_features": 12,
+  "training_samples": 960,
+  "cv_results": {
+    "random_forest": {
+      "mean": 0.8354,
+      "std": 0.0285
+    },
+    "gradient_boosting": {
+      "mean": 0.8187,
+      "std": 0.0258
+    },
+    "svm": {
+      "mean": 0.8302,
+      "std": 0.015
+    },
+    "ensemble": {
+      "mean": 0.8313,
+      "std": 0.0256
+    }
+  },
+  "feature_names": [
+    "r_mean",
+    "g_mean",
+    "b_mean",
+    "red_green_diff",
+    "red_blue_diff",
+    "brightness",
+    "texture_roughness",
+    "redness_score",
+    "texture_color_interaction",
+    "green_redness_interaction",
+    "border_irregularity",
+    "lesion_size_proxy"
+  ]
+}

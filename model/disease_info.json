@@ -1,0 +1,122 @@
+{
+  "Acne": {
+    "description": "Inflammatory skin condition with pimples, blackheads, and whiteheads",
+    "treatments": [
+      "Benzoyl peroxide 2.5\u20135% gel or wash",
+      "Salicylic acid 0.5\u20132% cleanser",
+      "Topical retinoids (tretinoin, adapalene)",
+      "Oral antibiotics for moderate-severe cases",
+      "Avoid touching face; use non-comedogenic moisturizer"
+    ],
+    "severity": "mild-moderate",
+    "dermnet_ref": "https://dermnetnz.org/topics/acne"
+  },
+  "Eczema": {
+    "description": "Chronic inflammatory condition causing dry, itchy, inflamed skin",
+    "treatments": [
+      "Topical corticosteroids (hydrocortisone 1%)",
+      "Daily moisturizing with ceramide-rich creams",
+      "Antihistamines for itch relief",
+      "Avoid known triggers (soaps, fragrances)",
+      "Tacrolimus ointment for sensitive areas"
+    ],
+    "severity": "mild-severe",
+    "dermnet_ref": "https://dermnetnz.org/topics/eczema"
+  },
+  "Psoriasis": {
+    "description": "Autoimmune disease causing rapid skin cell buildup and scaly patches",
+    "treatments": [
+      "Topical corticosteroids + vitamin D analogues",
+      "Coal tar preparations",
+      "Phototherapy (UVB light therapy)",
+      "Systemic agents for severe cases (methotrexate)",
+      "Biologics (anti-TNF, anti-IL-17) for refractory cases"
+    ],
+    "severity": "moderate-severe",
+    "dermnet_ref": "https://dermnetnz.org/topics/psoriasis"
+  },
+  "Rosacea": {
+    "description": "Chronic facial redness, visible blood vessels, and acne-like bumps",
+    "treatments": [
+      "Topical metronidazole 0.75\u20131% gel",
+      "Azelaic acid 15% gel or foam",
+      "Gentle skincare \u2014 avoid harsh products",
+      "SPF 30+ sunscreen daily",
+      "Oral doxycycline for inflammatory subtype"
+    ],
+    "severity": "mild-moderate",
+    "dermnet_ref": "https://dermnetnz.org/topics/rosacea"
+  },
+  "Melanoma": {
+    "description": "Dangerous skin cancer arising from melanocytes; ABCDE rule applies",
+    "treatments": [
+      "URGENT: Immediate dermatologist referral",
+      "Wide local excision surgery",
+      "Sentinel lymph node biopsy if >1mm",
+      "Immunotherapy (pembrolizumab, nivolumab)",
+      "Targeted therapy for BRAF-mutant melanoma"
+    ],
+    "severity": "critical",
+    "dermnet_ref": "https://dermnetnz.org/topics/melanoma"
+  },
+  "Ringworm": {
+    "description": "Fungal infection (tinea) causing ring-shaped, scaly patches",
+    "treatments": [
+      "Topical antifungals: clotrimazole, terbinafine",
+      "Apply twice daily for 2\u20134 weeks",
+      "Keep area dry and clean",
+      "Avoid sharing personal items",
+      "Oral terbinafine for severe/scalp infections"
+    ],
+    "severity": "mild",
+    "dermnet_ref": "https://dermnetnz.org/topics/tinea-corporis"
+  },
+  "Vitiligo": {
+    "description": "Autoimmune loss of melanocytes causing white patches of skin",
+    "treatments": [
+      "Topical calcineurin inhibitors (tacrolimus)",
+      "Narrowband UVB phototherapy",
+      "Topical corticosteroids on active patches",
+      "Ruxolitinib cream (FDA-approved 2022)",
+      "Cosmetic camouflage for affected areas"
+    ],
+    "severity": "mild-moderate",
+    "dermnet_ref": "https://dermnetnz.org/topics/vitiligo"
+  },
+  "Hives": {
+    "description": "Raised, itchy welts (urticaria) triggered by allergens or stress",
+    "treatments": [
+      "Non-sedating antihistamines (cetirizine, loratadine)",
+      "Identify and avoid triggers",
+      "Cool compress for relief",
+      "Oral corticosteroids for severe acute cases",
+      "Omalizumab for chronic spontaneous urticaria"
+    ],
+    "severity": "mild-moderate",
+    "dermnet_ref": "https://dermnetnz.org/topics/urticaria"
+  },
+  "Seborrheic Dermatitis": {
+    "description": "Scaly patches, red skin, and dandruff on oily areas of the body",
+    "treatments": [
+      "Antifungal shampoos (ketoconazole 2%, selenium sulfide)",
+      "Zinc pyrithione shampoo for maintenance",
+      "Topical hydrocortisone for flares",
+      "Ciclopirox cream for skin folds",
+      "Daily gentle cleansing routine"
+    ],
+    "severity": "mild",
+    "dermnet_ref": "https://dermnetnz.org/topics/seborrhoeic-dermatitis"
+  },
+  "Contact Dermatitis": {
+    "description": "Skin reaction from contact with irritants or allergens",
+    "treatments": [
+      "Identify and remove the causative agent",
+      "Topical corticosteroids for inflammation",
+      "Oral antihistamines for itching",
+      "Barrier creams to protect skin",
+      "Patch testing to identify allergens"
+    ],
+    "severity": "mild-moderate",
+    "dermnet_ref": "https://dermnetnz.org/topics/contact-dermatitis"
+  }
+}

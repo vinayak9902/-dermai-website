@@ -1,0 +1,26 @@
+{
+  "label_to_idx": {
+    "Acne": 0,
+    "Eczema": 1,
+    "Psoriasis": 2,
+    "Rosacea": 3,
+    "Melanoma": 4,
+    "Ringworm": 5,
+    "Vitiligo": 6,
+    "Hives": 7,
+    "Seborrheic Dermatitis": 8,
+    "Contact Dermatitis": 9
+  },
+  "idx_to_label": {
+    "0": "Acne",
+    "1": "Eczema",
+    "2": "Psoriasis",
+    "3": "Rosacea",
+    "4": "Melanoma",
+    "5": "Ringworm",
+    "6": "Vitiligo",
+    "7": "Hives",
+    "8": "Seborrheic Dermatitis",
+    "9": "Contact Dermatitis"
+  }
+}

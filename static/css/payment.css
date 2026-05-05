@@ -1,0 +1,180 @@
+/* ── PAYMENT OVERLAY ─────────────────────────────────────── */
+.pay-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(10,8,6,0.75);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.pay-overlay.active {
+  opacity: 1; pointer-events: all;
+}
+.pay-modal {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+  position: relative;
+  animation: slideUp 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  max-height: 92vh; overflow-y: auto;
+}
+@keyframes slideUp {
+  from { transform: translateY(40px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Header */
+.pay-header { text-align: center; margin-bottom: 1.75rem; }
+.pay-lock-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.pay-header h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.7rem; color: #1A1410; margin-bottom: 0.35rem;
+}
+.pay-header p { font-size: 0.88rem; color: #8C7B6E; }
+
+/* Steps indicator */
+.pay-steps {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; margin-bottom: 2rem;
+}
+.pay-step {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.pay-step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #F2EDE5; color: #8C7B6E;
+  font-size: 0.82rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.pay-step.active .pay-step-num  { background: #C4603A; color: white; }
+.pay-step.done .pay-step-num    { background: #27AE60; color: white; }
+.pay-step-label { font-size: 0.7rem; color: #8C7B6E; font-weight: 500; }
+.pay-step.active .pay-step-label { color: #C4603A; }
+.pay-step-line {
+  flex: 1; height: 2px; background: #F2EDE5;
+  width: 50px; margin: 0 4px; margin-bottom: 16px;
+}
+
+/* QR Box */
+.qr-box {
+  background: #F9F5EF;
+  border: 2px solid rgba(196,96,58,0.15);
+  border-radius: 16px; padding: 1.5rem;
+  display: flex; flex-direction: column; align-items: center;
+  margin-bottom: 1.25rem; position: relative;
+}
+.qr-box img, .qr-fallback {
+  width: 180px; height: 180px; border-radius: 8px;
+}
+.qr-fallback {
+  display: flex; align-items: center; justify-content: center;
+  background: white; border: 1px solid #eee; border-radius: 8px;
+}
+.qr-amount-badge {
+  position: absolute; top: -12px; right: 16px;
+  background: #C4603A; color: white;
+  font-size: 0.9rem; font-weight: 800;
+  padding: 0.3rem 0.9rem; border-radius: 100px;
+  box-shadow: 0 2px 8px rgba(196,96,58,0.4);
+}
+
+/* UPI ID */
+.upi-id-box {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: #F2EDE5; border-radius: 10px;
+  padding: 0.75rem 1rem; margin-bottom: 1.25rem;
+}
+.upi-label { font-size: 0.75rem; font-weight: 700; color: #8C7B6E; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+.upi-id { font-size: 0.95rem; font-weight: 600; color: #1A1410; flex: 1; }
+.copy-btn {
+  background: #C4603A; color: white; border: none;
+  font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.85rem;
+  border-radius: 6px; cursor: pointer; transition: background 0.2s;
+  font-family: "DM Sans", sans-serif;
+}
+.copy-btn:hover { background: #B85530; }
+.copy-btn.copied { background: #27AE60; }
+
+/* Pay App Buttons */
+.pay-app-btns {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.pay-app-btn {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.7rem; border-radius: 10px; text-decoration: none;
+  font-size: 0.82rem; font-weight: 700; transition: all 0.2s;
+  border: 2px solid transparent;
+}
+.pay-app-btn span { font-family: "DM Sans", sans-serif; }
+.gpay    { background: #F8F9FA; color: #1A1410; border-color: #E0E0E0; }
+.phonepe { background: #EEE5FF; color: #5F259F; border-color: #D4B8FF; }
+.paytm   { background: #E8F4FD; color: #00BAF2; border-color: #B3DFF9; }
+.pay-app-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+/* Buttons */
+.pay-done-btn { margin-bottom: 0.75rem; font-size: 1rem !important; padding: 1rem !important; }
+.pay-cancel-btn {
+  width: 100%; background: none; border: none;
+  color: #8C7B6E; font-size: 0.85rem; font-family: "DM Sans", sans-serif;
+  cursor: pointer; padding: 0.5rem; transition: color 0.2s;
+}
+.pay-cancel-btn:hover { color: #C4603A; }
+
+/* Confirm step */
+.confirm-box { text-align: center; padding: 1rem 0 1.5rem; }
+.confirm-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.confirm-box p { font-size: 0.92rem; color: #1A1410; margin-bottom: 0.5rem; line-height: 1.6; }
+.confirm-sub { font-size: 0.82rem !important; color: #8C7B6E !important; }
+.txn-input {
+  width: 100%; border: 1.5px solid #E0D8CF;
+  border-radius: 8px; padding: 0.75rem 1rem;
+  font-family: "DM Sans", sans-serif; font-size: 0.95rem;
+  margin-top: 1rem; outline: none; transition: border-color 0.2s;
+  color: #1A1410;
+}
+.txn-input:focus { border-color: #C4603A; }
+
+/* Unlock step */
+.unlock-box { text-align: center; padding: 1rem 0 1.5rem; }
+.unlock-anim { font-size: 3rem; margin-bottom: 1rem; animation: bounce 0.6s ease; }
+@keyframes bounce {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.3); }
+}
+.unlock-box h3 {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.5rem; color: #27AE60; margin-bottom: 0.5rem;
+}
+.unlock-box p  { font-size: 0.92rem; color: #1A1410; margin-bottom: 0.35rem; }
+.unlock-sub    { font-size: 0.82rem; color: #8C7B6E; }
+
+/* Lock badge on section */
+.lock-badge {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+  background: #1A1410; color: white;
+  font-size: 0.85rem; font-weight: 600;
+  padding: 0.65rem 1.25rem; border-radius: 100px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  cursor: pointer; transition: all 0.2s;
+  display: none;
+}
+.lock-badge:hover { background: #C4603A; transform: translateY(-2px); }
+.lock-badge.show { display: block; }
+
+/* Locked upload zone overlay */
+.upload-zone.locked {
+  position: relative; pointer-events: none;
+}
+.upload-zone.locked::after {
+  content: "🔒 Pay ₹20 to Upload";
+  position: absolute; inset: 0;
+  background: rgba(249,245,239,0.92);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 700; color: #1A1410;
+  border-radius: 10px; cursor: pointer;
+  pointer-events: all;
+}
